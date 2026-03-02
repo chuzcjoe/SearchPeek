@@ -1,0 +1,129 @@
+{
+  "name": "searchpeek",
+  "displayName": "SearchPeek",
+  "publisher": "joechusearchpeek",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:chuzcjoe/SearchPeek.git"
+  },
+  "description": "Track recent find keywords and replay them in the current file or across the project from Explorer.",
+  "version": "0.0.2",
+  "engines": {
+    "vscode": "^1.109.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "SearchPeek",
+      "properties": {
+        "searchpeek.maxHistoryItems": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "description": "Maximum number of find history items to keep in SearchPeek."
+        }
+      }
+    },
+    "views": {
+      "explorer": [
+        {
+          "id": "searchpeekHistory",
+          "name": "Search History"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "searchpeekHistory",
+        "contents": "No find history yet.\n[Start a find search](command:searchpeek.find)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "searchpeek.find",
+        "title": "SearchPeek: Find In Editor"
+      },
+      {
+        "command": "searchpeek.findFromHistory",
+        "title": "SearchPeek: Search Current File From History"
+      },
+      {
+        "command": "searchpeek.searchProjectFromHistory",
+        "title": "SearchPeek: Search Entire Project From History",
+        "icon": {
+          "light": "media/project-search-light.svg",
+          "dark": "media/project-search-dark.svg"
+        }
+      },
+      {
+        "command": "searchpeek.removeHistoryItem",
+        "title": "SearchPeek: Remove History Item"
+      },
+      {
+        "command": "searchpeek.clearHistory",
+        "title": "SearchPeek: Clear Find History"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "searchpeek.find",
+        "key": "ctrl+f",
+        "mac": "cmd+f",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "searchpeek.find",
+          "when": "view == searchpeekHistory",
+          "group": "navigation"
+        },
+        {
+          "command": "searchpeek.clearHistory",
+          "when": "view == searchpeekHistory",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "searchpeek.searchProjectFromHistory",
+          "when": "view == searchpeekHistory && viewItem == searchpeekHistoryItem",
+          "group": "inline@1"
+        },
+        {
+          "command": "searchpeek.findFromHistory",
+          "when": "view == searchpeekHistory && viewItem == searchpeekHistoryItem",
+          "group": "navigation@1"
+        },
+        {
+          "command": "searchpeek.removeHistoryItem",
+          "when": "view == searchpeekHistory && viewItem == searchpeekHistoryItem",
+          "group": "navigation@2"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.109.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
